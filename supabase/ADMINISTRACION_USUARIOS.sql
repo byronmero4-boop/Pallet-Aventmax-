@@ -1,0 +1,10 @@
+-- EJECUTAR DESPUÉS DE CREAR LOS USUARIOS EN Authentication > Users.
+-- 1) Promover al responsable principal a gerencia:
+-- update public.profiles set role='gerencia', department=null
+-- where user_id=(select id from auth.users where email='CORREO_GERENCIA');
+-- 2) Asignar departamentos a supervisores (ejemplos):
+-- update public.profiles set role='supervisor', department='Aserríos'
+-- where user_id=(select id from auth.users where email='CORREO_ASERRIOS');
+-- Departamentos permitidos: Recepción, Inventario de castillos, Aserríos, Taller,
+-- Despunte, Tablilladora, Taquera y resaneo, Armado, Sanitizado, Despacho.
+-- El supervisor consulta todo, pero solo modifica su departamento.
